@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Meriam-Inoubli/structured-extractor/actions/workflows/ci.yml"><img src="https://github.com/Meriam-Inoubli/structured-extractor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/LLM-Gemini-8E75B2?logo=googlegemini&logoColor=white" alt="Gemini">
   <img src="https://img.shields.io/badge/Validation-Pydantic_v2-E92063?logo=pydantic&logoColor=white" alt="Pydantic">
