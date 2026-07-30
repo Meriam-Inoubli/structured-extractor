@@ -1,4 +1,4 @@
 """structured-extractor — validated structured data extraction from free text."""
-from .extractor import StructuredExtractor, ExtractionError
+from .extractor import ExtractionError, StructuredExtractor
 
-__all__ = ["StructuredExtractor", "ExtractionError"]
+__all__ = ["ExtractionError", "StructuredExtractor"]

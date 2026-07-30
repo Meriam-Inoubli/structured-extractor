@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from typing import Type, TypeVar
+from typing import TypeVar
 
 import google.generativeai as genai
 from dotenv import load_dotenv
@@ -36,7 +36,7 @@ class StructuredExtractor:
         genai.configure(api_key=api_key)
         self._model = genai.GenerativeModel(model or _DEFAULT_MODEL)
 
-    def extract(self, text: str, schema: Type[T], max_retries: int = 2) -> T:
+    def extract(self, text: str, schema: type[T], max_retries: int = 2) -> T:
         """Extract an instance of ``schema`` from ``text``.
 
         On invalid output, the model is re-prompted with its own mistake up to
@@ -58,7 +58,7 @@ class StructuredExtractor:
 
     # -- prompting ----------------------------------------------------------
     @staticmethod
-    def _build_prompt(text: str, schema: Type[BaseModel]) -> str:
+    def _build_prompt(text: str, schema: type[BaseModel]) -> str:
         return (
             "You are a precise information-extraction engine.\n"
             "Extract the fields described by the JSON schema below from the text.\n"
@@ -70,7 +70,7 @@ class StructuredExtractor:
 
     @classmethod
     def _repair_prompt(
-        cls, text: str, schema: Type[BaseModel], bad_output: str, error: Exception
+        cls, text: str, schema: type[BaseModel], bad_output: str, error: Exception
     ) -> str:
         return (
             f"{cls._build_prompt(text, schema)}\n\n"
